@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Day is Coming!</title>
+    <style>
+      body {
+        background-color: #0d0d0d;
+        font-family: "Arial", sans-serif;
+        color: #ff7518; /* pumpkin orange */
+        text-align: center;
+        padding-top: 80px;
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 3em;
+        color: #ff4d4d;
+        text-shadow: 2px 2px 4px #000;
+        margin-bottom: 30px;
+      }
+
+      #countdown {
+        font-size: 2em;
+        background-color: #1a1a1a;
+        display: inline-block;
+        padding: 30px 50px;
+        border: 2px solid #ff7518;
+        border-radius: 12px;
+        box-shadow: 0 0 15px #ff7518;
+        color: #fff;
+      }
+
+      .time {
+        display: inline-block;
+        margin: 0 15px;
+      }
+
+      .label {
+        display: block;
+        font-size: 0.5em;
+        color: #ffcc99;
+      }
+
+      .emoji {
+        font-size: 1.5em;
+        margin-top: 20px;
+        animation: float 2s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 2em;
+        }
+        #countdown {
+          font-size: 1.2em;
+          padding: 20px 25px;
+        }
+        .time {
+          margin: 0 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎃 Demo Day is Coming! 👻</h1>
+
+    <div id="countdown">
+      <div class="time" id="days">
+        00
+        <div class="label">Days</div>
+      </div>
+      <div class="time" id="hours">
+        00
+        <div class="label">Hours</div>
+      </div>
+      <div class="time" id="minutes">
+        00
+        <div class="label">Minutes</div>
+      </div>
+      <div class="time" id="seconds">
+        00
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+
+    <div class="emoji">🕷️🕸️</div>
+
+    <script>
+      // Set countdown end date to September 8, 2025 at 09:00 AM
+      const endTime = new Date("2025-09-08T09:00:00").getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = endTime - now;
+
+        if (distance <= 0) {
+          document.getElementById("countdown").innerHTML = "🎉 It's Demo Day!";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerHTML =
+          days + "<div class='label'>Days</div>";
+        document.getElementById("hours").innerHTML =
+          hours + "<div class='label'>Hours</div>";
+        document.getElementById("minutes").innerHTML =
+          minutes + "<div class='label'>Minutes</div>";
+        document.getElementById("seconds").innerHTML =
+          seconds + "<div class='label'>Seconds</div>";
+      }
+
+      setInterval(updateCountdown, 1000);
+      updateCountdown(); // Run immediately
+    </script>
+  </body>
+</html>
